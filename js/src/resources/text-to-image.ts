@@ -11,7 +11,7 @@ import type {
 const ENDPOINT = '/api/v1/z_image/text_to_image';
 
 /**
- * Generates images from text prompts with configurable aspect ratio and safety filtering.
+ * Generates images from text prompts with configurable aspect ratio.
  */
 export class TextToImage {
   constructor(private readonly http: HttpClient) {}

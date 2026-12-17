@@ -17,7 +17,7 @@ import { TextToImage } from './resources/text-to-image';
  * ```
  */
 export class ZImageClient extends BaseClient {
-  /** Generates images from text prompts with configurable aspect ratio and safety filtering. */
+  /** Generates images from text prompts with configurable aspect ratio. */
   public readonly textToImage: TextToImage;
 
   constructor(options: ClientOptions = {}) {

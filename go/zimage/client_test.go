@@ -27,12 +27,10 @@ func (s *stubHTTPClient) Request(_ context.Context, method, path string, opts *c
 func TestTextToImageCreate(t *testing.T) {
 	stub := &stubHTTPClient{response: json.RawMessage(`{"id":"task_123","status":"processing"}`)}
 	client := NewClientWithHTTP(stub)
-	enableSafetyChecker := true
 	resp, err := client.TextToImage.Create(context.Background(), TextToImageParams{
-		Model:               "z-image",
-		Prompt:              "A Paris cafe",
-		AspectRatio:         "1:1",
-		EnableSafetyChecker: &enableSafetyChecker})
+		Model:       "z-image",
+		Prompt:      "A Paris cafe",
+		AspectRatio: "1:1"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -40,7 +38,7 @@ func TestTextToImageCreate(t *testing.T) {
 		t.Fatalf("unexpected request: %s %s", stub.method, stub.path)
 	}
 	body := stub.body.(map[string]any)
-	if body["model"] != "z-image" || body["prompt"] != "A Paris cafe" || body["aspect_ratio"] != "1:1" || body["enable_safety_checker"] != true {
+	if body["model"] != "z-image" || body["prompt"] != "A Paris cafe" || body["aspect_ratio"] != "1:1" {
 		t.Fatalf("unexpected body: %v", body)
 	}
 	if resp.ID != "task_123" {

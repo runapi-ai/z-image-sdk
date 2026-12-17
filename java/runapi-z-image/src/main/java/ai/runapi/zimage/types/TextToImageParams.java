@@ -9,14 +9,12 @@ public final class TextToImageParams {
   private final String model;
   private final String prompt;
   private final String aspectRatio;
-  private final Boolean enableSafetyChecker;
   private final String callbackUrl;
 
   private TextToImageParams(Builder builder) {
     this.model = builder.model;
     this.prompt = builder.prompt;
     this.aspectRatio = builder.aspectRatio;
-    this.enableSafetyChecker = builder.enableSafetyChecker;
     this.callbackUrl = builder.callbackUrl;
   }
 
@@ -36,7 +34,6 @@ public final class TextToImageParams {
     raw.put("model", ZimageParamUtils.wireValue(model));
     raw.put("prompt", ZimageParamUtils.wireValue(prompt));
     raw.put("aspect_ratio", ZimageParamUtils.wireValue(aspectRatio));
-    raw.put("enable_safety_checker", ZimageParamUtils.wireValue(enableSafetyChecker));
     raw.put("callback_url", ZimageParamUtils.wireValue(callbackUrl));
     return ZimageParamUtils.compact(raw);
   }
@@ -48,7 +45,6 @@ public final class TextToImageParams {
     private String model;
     private String prompt;
     private String aspectRatio;
-    private Boolean enableSafetyChecker;
     private String callbackUrl;
 
     private Builder() {}
@@ -75,12 +71,6 @@ public final class TextToImageParams {
     /** Sets the output aspect ratio. */
     public Builder aspectRatio(String value) {
       this.aspectRatio = value;
-      return this;
-    }
-
-    /** Sets the content safety checker toggle. */
-    public Builder enableSafetyChecker(boolean value) {
-      this.enableSafetyChecker = value;
       return this;
     }
 

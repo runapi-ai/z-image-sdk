@@ -3,7 +3,7 @@
 module RunApi
   module ZImage
     module Resources
-      # Generates images from text prompts with configurable aspect ratio and safety filtering.
+      # Generates images from text prompts with configurable aspect ratio.
       class TextToImage
         include RunApi::Core::ResourceHelpers
 

@@ -9,7 +9,7 @@ RSpec.describe RunApi::ZImage::Resources::TextToImage do
 
   describe "#create" do
     it "POSTs to the correct endpoint with params" do
-      params = {model: "z-image", prompt: "A Paris cafe", aspect_ratio: "1:1", enable_safety_checker: true}
+      params = {model: "z-image", prompt: "A Paris cafe", aspect_ratio: "1:1"}
       expect(http).to receive(:request).with(:post, endpoint, body: params)
         .and_return("id" => "task-1")
 

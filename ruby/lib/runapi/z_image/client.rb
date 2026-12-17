@@ -13,7 +13,7 @@ module RunApi
     #   )
     #   puts result.images.first.url
     class Client < RunApi::Core::Client
-      # @return [Resources::TextToImage] Text-to-image generation with configurable aspect ratio and safety filtering.
+      # @return [Resources::TextToImage] Text-to-image generation with configurable aspect ratio.
       attr_reader :text_to_image
 
       def initialize(api_key: nil, **options)

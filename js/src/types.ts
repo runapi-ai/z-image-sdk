@@ -15,8 +15,6 @@ export interface TextToImageParams {
   prompt: string;
   /** Controls the output image dimensions. */
   aspect_ratio: AspectRatio;
-  /** Toggle content safety filtering. Defaults to enabled when omitted. */
-  enable_safety_checker?: boolean;
   /** HTTPS callback URL for task completion notification. */
   callback_url?: string;
 }
