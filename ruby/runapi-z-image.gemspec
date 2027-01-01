@@ -4,7 +4,7 @@ Dir.chdir(__dir__) do
 
   Gem::Specification.new do |spec|
     spec.name = "runapi-z-image"
-    spec.version = "0.3.0"
+    spec.version = "0.4.0"
     spec.metadata["runapi_slug"] = "z-image"
     spec.authors = ["RunAPI"]
     spec.email = ["contact@runapi.ai"]
